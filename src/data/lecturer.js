@@ -1,14 +1,11 @@
 // Данные варианта 1 перенесены из документа «Описание задания.docx».
 export const lecturer = {
-  id: 'petrov-dmitry',
   name: 'Петров Дмитрий Сергеевич',
-  shortName: 'Дмитрий Петров',
   education: 'МФТИ, прикладная математика и информатика (2012)',
   experience: '12 лет',
   degree: 'Кандидат технических наук',
   courses: [
     {
-      id: 'algorithms',
       title: 'Алгоритмы и структуры данных',
       description: 'Изучаем, как эффективно хранить и обрабатывать данные.',
       topics: [
@@ -25,7 +22,6 @@ export const lecturer = {
       ],
     },
     {
-      id: 'python',
       title: 'Python для анализа данных',
       description: 'Практический курс по обработке и визуализации данных.',
       topics: [
@@ -42,7 +38,6 @@ export const lecturer = {
       ],
     },
     {
-      id: 'cs',
       title: 'Основы Computer Science',
       description: 'Фундамент для разработчиков.',
       topics: [
@@ -60,8 +55,8 @@ export const lecturer = {
     },
   ],
   tariffs: [
-    { id: 'single', title: 'Индивидуальное занятие', detail: '60 минут', price: 2500 },
-    { id: 'pack', title: 'Пакет из 8 занятий', detail: '8 встреч', price: 18000 },
-    { id: 'intensive', title: 'Интенсив', detail: '4 занятия за неделю', price: 11000 },
+    { title: 'Индивидуальное занятие (60 мин)', price: 2500 },
+    { title: 'Пакет из 8 занятий', price: 18000 },
+    { title: 'Интенсив (4 занятия за неделю)', price: 11000 },
   ],
 }
