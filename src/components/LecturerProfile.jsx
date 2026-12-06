@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import localPhoto from '../assets/petrov.jpg'
 import LecturerModal from './LecturerModal.jsx'
 
@@ -8,6 +8,8 @@ export default function LecturerProfile({ lecturer }) {
   // Сначала запрашиваем фото из облака. При ошибке браузер покажет копию из проекта.
   const [photo, setPhoto] = useState(cloudPhoto)
   const [isOpen, setIsOpen] = useState(false)
+  const modalTriggerRef = useRef(null)
+  const closeModal = useCallback(() => setIsOpen(false), [])
 
   return (
     <section className="section-frame lecturer-section" id="lecturers" aria-labelledby="lecturer-title">
@@ -30,13 +32,13 @@ export default function LecturerProfile({ lecturer }) {
           </dl>
           <div className="lecturer-modal-actions">
             <a className="primary-button" href="#program">Посмотреть программу</a>
-            <button type="button" className="primary-button" onClick={() => setIsOpen(true)}>
+            <button ref={modalTriggerRef} type="button" className="primary-button" onClick={() => setIsOpen(true)}>
               Подробнее о лекторе
             </button>
           </div>
         </div>
       </div>
-      {isOpen && <LecturerModal lecturer={lecturer} photo={photo} onClose={() => setIsOpen(false)} />}
+      {isOpen && <LecturerModal lecturer={lecturer} photo={photo} onClose={closeModal} triggerRef={modalTriggerRef} />}
     </section>
   )
 }
