@@ -96,3 +96,79 @@ a { color: inherit; }
   .about p { font-size: 1.35rem; }
   .lecturer-facts div { grid-template-columns: 1fr; gap: 3px; }
 }
+
+.lecturer-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lecturer-modal-actions button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.lecturer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  overflow: auto;
+  padding: 16px;
+  background: rgb(18 21 27 / 65%);
+}
+
+.lecturer-modal__window {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow: auto;
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.lecturer-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #2b48d7;
+  color: #fff;
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.lecturer-modal__close:hover { background: #1c30ac; }
+
+.lecturer-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-right: 36px;
+}
+
+.lecturer-modal__header h2 {
+  margin: 0;
+  font-size: clamp(1.05rem, 3.5vw, 1.6rem);
+}
+
+.lecturer-modal__photo {
+  display: block;
+  width: clamp(56px, 14vw, 84px);
+  height: auto;
+  border-radius: 4px;
+}
+
+.lecturer-modal__facts { margin-bottom: 16px; }
+.lecturer-modal__window h3 { margin: 16px 0 8px; }
+.lecturer-modal__courses { margin: 0; padding-left: 20px; line-height: 1.5; }
