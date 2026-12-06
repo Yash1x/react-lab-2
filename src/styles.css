@@ -97,6 +97,18 @@ a { color: inherit; }
   .lecturer-facts div { grid-template-columns: 1fr; gap: 3px; }
 }
 
+.lecturer-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lecturer-modal-actions button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
 .lecturer-modal {
   position: fixed;
   inset: 0;
